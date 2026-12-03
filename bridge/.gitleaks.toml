@@ -1,0 +1,17 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local test fixtures and docs that intentionally contain placeholder names"
+paths = [
+  '''tests/''',
+  '''docs/'''
+]
+regexes = [
+  '''sk-test-''',
+  '''YOUR_API_KEY''',
+  '''<token>''',
+  '''snowlumaAccessToken"\s*:\s*"\.\.\."''',
+  # edge-tts 官方客户端共用的公开 TRUSTED_CLIENT_TOKEN（非密钥，所有 edge-tts 实现都带这个常量）
+  '''6A5AA1D4EAFF4E9FB37E23D68491D6F4'''
+]

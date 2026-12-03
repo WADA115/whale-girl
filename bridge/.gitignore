@@ -1,0 +1,35 @@
+node_modules/
+state/
+# SnowLuma (QQ OneBot bridge) is a third-party proprietary app and must never
+# be committed or redistributed. Install from its official releases per docs/REPRODUCE.md.
+SnowLuma*/
+snowluma/
+characters/*
+!characters/example.json
+roles/
+config.json
+*.log
+__pycache__/
+*.pyc
+.env
+config.preview.json
+config.preview.json.bak-settings
+*.bak-*
+web/next/preview*.png
+web/next/snowluma-ui.png
+scripts/local.paths.ps1
+training/runs/
+training/memory/
+training/blind/
+
+desktop/node_modules/
+desktop/run*
+desktop/e*.out
+desktop/e*.err
+desktop/debug.log
+
+desktop/dist/
+
+art/
+
+dist/

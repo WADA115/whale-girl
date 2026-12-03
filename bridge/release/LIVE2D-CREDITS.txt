@@ -1,0 +1,16 @@
+Whale Girl asset attribution
+
+Source artwork / original character: Shangshan Wuxing (Shangshan)
+Original OC: "Mingyue"
+Bilibili: https://space.bilibili.com/4456176
+
+If the source image uses the DeepSeek maid design, also credit:
+DeepSeek maid secondary design: ZipZipPipe
+Bilibili: https://space.bilibili.com/4168597
+
+AI transformation: Krene / Krea AI tool (user-reported name "krene")
+Cutout, patching and Live2D rig: self-made by the package owner
+
+License: source artwork and character design are NOT owned by this project.
+AI transformation does not grant ownership. Non-commercial use only.
+Do not resell. Confirm the original author's terms before public redistribution.

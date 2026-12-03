@@ -1,0 +1,289 @@
+{
+  "mode": "shadow",
+  "gateway": {
+    "httpUrl": "http://127.0.0.1:3000",
+    "wsUrl": "ws://127.0.0.1:3001",
+    "accessToken": "",
+    "wsAccessToken": "",
+    "reconnectMs": 3000,
+    "enabled": true
+  },
+  "allow": {
+    "groups": [],
+    "private": []
+  },
+  "role": {
+    "name": "小鲸鱼",
+    "aliases": [
+      "鱼鱼",
+      "小鲸鱼",
+      "鲸鱼娘"
+    ],
+    "groupTrigger": "mention",
+    "otherBots": [
+      "小鲸鱼",
+      "肥鱼",
+      "蓝汐"
+    ],
+    "groupChime": {
+      "enabled": false,
+      "windowMs": 1800000,
+      "maxPerWindow": 2
+    },
+    "groupMode": "observer",
+    "groupPolicy": {
+      "windowMs": 1800000,
+      "maxPerWindow": 2,
+      "speakDelayMs": 8000
+    }
+  },
+  "actor": {
+    "coalesceMs": 1200,
+    "maxQueue": 20,
+    "maxReplyChars": 240,
+    "toolsMode": "auto",
+    "historyTurns": 30,
+    "historyChars": 8000,
+    "maxPromptChars": 16000,
+    "context": {
+      "maxInputChars": 24000,
+      "maxToolResultChars": 4000,
+      "maxTotalToolResultChars": 8000
+    },
+    "groupFlood": {
+      "windowMs": 60000,
+      "maxReplies": 3,
+      "burstCount": 8,
+      "burstWindowMs": 10000,
+      "quietMs": 60000
+    }
+  },
+  "models": {
+    "text": [
+      {
+        "id": "deepseek-direct",
+        "label": "直连 DeepSeek",
+        "type": "openai",
+        "baseURL": "http://127.0.0.1:3202/v1",
+        "model": "deepseek-flash",
+        "apiKey": "local",
+        "timeoutMs": 90000,
+        "maxTokens": 12000
+      },
+      {
+        "id": "deepseek-api",
+        "label": "DeepSeek API 兜底",
+        "type": "openai",
+        "baseURL": "https://api.deepseek.com/v1",
+        "model": "deepseek-flash",
+        "apiKeyEnv": "DEEPSEEK_API_KEY",
+        "timeoutMs": 60000,
+        "maxTokens": 12000
+      }
+    ],
+    "active": "deepseek-api",
+    "effort": "max"
+  },
+  "vision": {
+    "enabled": true,
+    "providers": [
+      {
+        "id": "local",
+        "type": "ollama",
+        "baseURL": "http://127.0.0.1:11434",
+        "model": "qwen3-vl:4b",
+        "timeoutMs": 30000,
+        "maxTokens": 2000,
+        "numCtx": 4096,
+        "keepAlive": "30s"
+      }
+    ]
+  },
+  "healthPort": 3201,
+  "secretsFile": "state/secrets.json",
+  "shadow": {
+    "callModels": false
+  },
+  "knowledge": {
+    "enabled": true,
+    "dbPath": "state/knowledge/knowledge.db",
+    "topK": 4
+  },
+  "character": {
+    "enabled": true,
+    "cardFile": "characters/example.json",
+    "sceneFile": "state/scenes.json",
+    "privateOnly": false,
+    "selfCheck": true,
+    "maxChars": 2500,
+    "sceneTurns": 200,
+    "transcriptDir": "state/transcripts",
+    "summary": {
+      "minTurns": 12,
+      "maxNewTurns": 40,
+      "maxChars": 240
+    },
+    "groupCooldownMs": 8000,
+    "taskFile": "state/tasks.json",
+    "taskAck": "任务记下了，我看完回你。",
+    "taskAckGroups": false,
+    "expression": {
+      "enabled": true,
+      "privateOnly": true,
+      "cooldownMs": 180000,
+      "stickersFile": "state/stickers.json"
+    },
+    "slangFile": "state/slang.json",
+    "factsFile": "state/facts.json",
+    "taskAutoRun": true
+  },
+  "bilibili": {
+    "enabled": false,
+    "cookieFile": "state/bilibili.json"
+  },
+  "webSearch": {
+    "provider": "auto",
+    "maxResults": 6,
+    "timeoutMs": 15000
+  },
+  "autonomy": {
+    "enabled": true,
+    "stateFile": "state/autonomy.json",
+    "intervalMs": 1800000,
+    "notifyOwner": true,
+    "owner": "",
+    "maxPerDay": 1,
+    "minGapMinutes": 360,
+    "minIdleMinutes": 360,
+    "quietStart": 0,
+    "quietEnd": 8,
+    "maxItems": 5,
+    "sources": {
+      "bilibili": false,
+      "bilibiliSearch": true,
+      "qzone": true,
+      "selfConcerns": true
+    },
+    "keywords": [
+      "AI工具",
+      "机器人",
+      "科技",
+      "编程",
+      "数码",
+      "互联网"
+    ],
+    "allowCommentary": true
+  },
+  "story": {
+    "enabled": true,
+    "dir": "state/story",
+    "editor": {
+      "enabled": true
+    },
+    "agency": {
+      "enabled": true,
+      "stateFile": "state/agency.json",
+      "intervalMs": 600000,
+      "minIdleMinutes": 180,
+      "maxPerDay": 1,
+      "minGapMinutes": 360,
+      "quietStart": 0,
+      "quietEnd": 8,
+      "maxChars": 2500
+    }
+  },
+  "asr": {
+    "enabled": true,
+    "url": "http://127.0.0.1:3199",
+    "ffmpegPath": "ffmpeg",
+    "timeoutMs": 30000
+  },
+  "tts": {
+    "enabled": true,
+    "voice": "zh-CN-XiaoyiNeural",
+    "scriptPath": "servers/edge-tts/tts-edge.mjs",
+    "outDir": "state/voice",
+    "privateOnly": true,
+    "timeoutMs": 30000,
+    "rate": "-4%",
+    "pitch": "+0Hz"
+  },
+  "rvc": {
+    "enabled": false
+  },
+  "mansui": {
+    "enabled": false
+  },
+  "chattts": {
+    "enabled": false,
+    "url": "http://127.0.0.1:9882/tts",
+    "pythonPath": "",
+    "scriptPath": "servers/chattts/server.py",
+    "cwd": "",
+    "outDir": "state/voice",
+    "privateOnly": true,
+    "autoStart": true,
+    "idleMs": 1800000,
+    "startTimeoutMs": 180000
+  },
+  "voice": {
+    "quietStart": 0,
+    "quietEnd": 8,
+    "cooldownMs": 300000
+  },
+  "permissions": {
+    "groupApprovers": "owner"
+  },
+  "media": {
+    "visionWaitMs": 60000,
+    "asrWaitMs": 5000
+  },
+  "perception": {
+    "ttlMs": 1800000,
+    "maxEntries": 30,
+    "maxSummaryChars": 1200,
+    "maxFullChars": 12000
+  },
+  "retrieval": {
+    "embedding": true,
+    "embedUrl": "http://127.0.0.1:11434",
+    "embedModel": "bge-m3",
+    "timeoutMs": 6000,
+    "maxEmbedEntries": 240
+  },
+  "styleLearning": {
+    "enabled": false,
+    "intervalMs": 1800000,
+    "maxVideos": 3,
+    "maxComments": 10,
+    "queries": [
+      "日常吐槽",
+      "游戏",
+      "互联网",
+      "生活",
+      "AI",
+      "打工"
+    ]
+  },
+  "games": {
+    "wikis": [
+      {
+        "id": "bwiki-tarkov",
+        "name": "塔科夫BWIKI",
+        "api": "https://wiki.biligame.com/eft/api.php"
+      }
+    ],
+    "termQueries": [
+      "跳蚤市场",
+      "藏身处",
+      "撤离点",
+      "商人",
+      "弹匣",
+      "护甲",
+      "医疗",
+      "任务",
+      "武器",
+      "地图"
+    ]
+  }
+}

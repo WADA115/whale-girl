@@ -1,0 +1,15 @@
+Source artwork / original character：上善无形（上善）
+原创 OC：「溟月」
+Bilibili：https://space.bilibili.com/4456176
+
+如果原图使用了 DeepSeek 女仆鲸鱼娘设计，另需署名：
+DeepSeek 女仆二创设计：ZipZipPipe
+Bilibili：https://space.bilibili.com/4168597
+
+AI transformation：Krene / Krea 类 AI 工具二次生成
+Cutout / patch / Live2D rig：本项目作者自制
+License：原图与角色形象按原作者发布条款使用；当前仅非商业、署名，禁止转售。
+公开再分发前需确认原作者授权范围。
+Sources：
+https://github.com/Andersen216/dsh-whale-girl-live2d/blob/main/AUTHORS.md
+https://github.com/Andersen216/dsh-whale-girl-live2d/blob/main/PROVENANCE.md
